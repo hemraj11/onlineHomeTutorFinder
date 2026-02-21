@@ -1,0 +1,66 @@
+import api from './api';
+
+export const studentService = {
+  getProfile: async () => {
+    const response = await api.get('/students/me');
+    return response.data;
+  },
+
+  updateProfile: async (data) => {
+    const response = await api.put('/students/profile', data);
+    return response.data;
+  },
+
+  getDashboard: async () => {
+    const response = await api.get('/students/dashboard');
+    return response.data;
+  },
+
+  // Booking related
+  createBooking: async (bookingData) => {
+    const response = await api.post('/bookings', bookingData);
+    return response.data;
+  },
+
+  getMyBookings: async (params = {}) => {
+    const response = await api.get('/bookings/student', { params });
+    return response.data;
+  },
+
+  cancelBooking: async (bookingId) => {
+    const response = await api.put(`/bookings/${bookingId}/cancel`);
+    return response.data;
+  },
+
+  // Review related
+  createReview: async (reviewData) => {
+    const response = await api.post('/reviews', reviewData);
+    return response.data;
+  },
+
+  getMyReviews: async () => {
+    const response = await api.get('/reviews/my-reviews');
+    return response.data;
+  },
+
+  updateReview: async (reviewId, reviewData) => {
+    const response = await api.put(`/reviews/${reviewId}`, reviewData);
+    return response.data;
+  },
+
+  deleteReview: async (reviewId) => {
+    const response = await api.delete(`/reviews/${reviewId}`);
+    return response.data;
+  },
+
+  uploadProfileImage: async (formData) => {
+    const response = await api.put('/students/profile/image', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  },
+};
+
+export default studentService;
